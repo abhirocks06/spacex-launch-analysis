@@ -1,6 +1,6 @@
 # SpaceX Launch Market Analysis
 
-A Python and SQL data pipeline that collects and analyzes 1,763 orbital launches from 2018 to 2026, measuring SpaceX's share of the global launch market, how much of it comes from Starlink, and how it compares with China and other providers.
+A Python and SQL data pipeline that collects and analyzes 1,763 orbital launches from 2018 to 2026, measuring SpaceX's share of the global launch market, how much of it comes from Starlink, how it compares with China, and how often it launches for rival constellations.
 
 ## Findings
 
