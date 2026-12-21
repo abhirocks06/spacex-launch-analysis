@@ -5,14 +5,30 @@ conn = sqlite3.connect("launches.db")
 
 conn.execute ( """
 
-CREATE TABLE IF NOT EXISTS launches (
-        id TEXT PRIMARY KEY,
-        date TEXT,
-        year int,
-        name TEXT,
-        provider TEXT,
-        status TEXT,
-        orbit TEXT,
-        is_starlink int
-    ) """
-) 
+    CREATE TABLE IF NOT EXISTS launches (
+            id TEXT PRIMARY KEY,
+            date TEXT,
+            year int,
+            name TEXT,
+            provider TEXT,
+            status TEXT,
+            orbit TEXT,
+            is_starlink int
+        ) """
+)
+
+with open("clean_launches.json", "r") as f:
+    launches = json.load(f)
+
+for launch in launches:
+    conn.execute ( """
+
+        INSERT OR REPLACE INTO launches (id, date, year, name, provider, status, orbit, is_starlink)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    
+    """, 
+    
+   [launch["id"], launch["date"], launch["year"], launch["name"], launch["provider"], launch["status"], launch["orbit"], launch["is_starlink"]]          
+    ) 
+
+conn.commit()
