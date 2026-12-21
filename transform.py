@@ -6,6 +6,19 @@ with open("raw_launches.json", "r") as f:
 clean_launches = []
 
 for launch in data:
+
+    # Some launches have no mission data; label their orbit Unknown
+    if launch["mission"] is not None and launch["mission"]["orbit"] is not None:
+        orbit = launch["mission"]["orbit"]["name"]
+    else:
+        orbit = "Unknown"
+
+    # Country comes from the launch pad's location
+    if launch["pad"] is not None and launch["pad"]["country"] is not None:
+        country = launch["pad"]["country"]["name"]
+    else:
+        country = "Unknown"
+    
     row = {
         "id": launch["id"],
         "date": launch["net"],
@@ -13,7 +26,8 @@ for launch in data:
         "name": launch["name"],
         "provider": launch["launch_service_provider"]["name"],
         "status": launch["status"]["abbrev"],
-        "orbit": launch["mission"]["orbit"]["name"],
+        "orbit": orbit,
+        "country": country,
         "is_starlink": "Starlink" in launch["name"]
 
     }
