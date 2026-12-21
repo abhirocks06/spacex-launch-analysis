@@ -5,7 +5,7 @@ with open("raw_launches.json", "r") as f:
 
 clean_launches = []
 
-for launch in data["results"]:
+for launch in data:
     row = {
         "id": launch["id"],
         "date": launch["net"],

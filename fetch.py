@@ -1,11 +1,16 @@
 import requests
 import json
 
-url = "https://lldev.thespacedevs.com/2.3.0/launches/previous/?limit=5"
+url = "https://lldev.thespacedevs.com/2.3.0/launches/previous/?limit=100"
 
-response = requests.get(url)
+all_launches = []
 
-data = response.json()
+# Fetch every page (API returns 100 max launches per request)
+while url is not None:
+    response = requests.get(url)
+    data = response.json()
+    all_launches.extend(data["results"])
+    url = data["next"]
 
 with open("raw_launches.json", "w") as f:
-    json.dump(data, f, indent=2)
+    json.dump(all_launches, f, indent=2)

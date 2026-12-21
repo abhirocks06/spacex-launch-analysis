@@ -10,8 +10,10 @@ conn = sqlite3.connect("launches.db")
 
 df = pd.read_sql_query ( """
    
-    SELECT year, name, provider, status, orbit, is_starlink FROM launches
     
+    SELECT MIN(date), MAX(date) 
+    FROM launches
+
     """, conn
 
 )
