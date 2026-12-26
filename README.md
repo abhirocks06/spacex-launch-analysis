@@ -1,6 +1,6 @@
 # Orbital Launch Market Analysis
 
-A Python and SQL data pipeline that collects and analyzes 1,763 orbital launches from 2018 to 2026, measuring how fast the global launch market is growing, who is driving that growth, and how much of it comes from SpaceX.
+A Python ETL pipeline and SQL analysis of 1,763 orbital launches from 2018 to 2026, measuring how fast the global launch market is growing, who is driving that growth, and how much of it comes from SpaceX.
 
 ## Findings
 
